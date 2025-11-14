@@ -30,12 +30,13 @@ class _InteractiveReasonsPageState extends State<InteractiveReasonsPage>
   final int _likeThreshold = 50;
 
   // Define max values for better large screen scaling
-  static const double _maxFontSize = 24.0;
-  static const double _maxIconSize = 40.0;
+  static const double _maxFontSize = 20.0;
+  // 💡 FIX: Further reduced maximum header font size to ensure fit
+  static const double _maxHeaderFontSize = 32.0;
+  static const double _maxIconSize = 35.0; // Reduced max icon size slightly
   static const double _maxPadding = 24.0;
   static const double _maxCardPadding = 32.0;
 
-  // Custom letter card aspect ratio (wider than 1.0)
   static const double _letterCardAspectRatio = 2.8;
 
   @override
@@ -55,7 +56,6 @@ class _InteractiveReasonsPageState extends State<InteractiveReasonsPage>
     return (screenWidth * factor).clamp(5.0, maxValue);
   }
 
-  // Smoother stagger animation: gradual fade, scale, translate, and subtle rotation for dynamic entrance
   void _staggerAppear() {
     for (var i = 0; i < widget.reasons.length; i++) {
       Future.delayed(Duration(milliseconds: 150 * i), () {
@@ -216,17 +216,19 @@ class _InteractiveReasonsPageState extends State<InteractiveReasonsPage>
                 Icon(
                   Icons.celebration,
                   color: widget.palette[5],
-                  size: _getResponsiveValue(width, 0.06, _maxIconSize * 1.2),
+                  // 💡 FIX: Use a tighter cap for the icon size relative to the screen
+                  size: _getResponsiveValue(width, 0.05, _maxIconSize),
                 ),
                 const SizedBox(width: 8),
                 Text(
                   'Happy 10th Monthsary!',
                   style: TextStyle(
-                    color: widget.palette[7].withOpacity(0.9),
+                    color: widget.palette[0],
+                    // 💡 FIX: Use a lower cap specific to the main header
                     fontSize: _getResponsiveValue(
                       width,
                       0.05,
-                      _maxFontSize * 1.2,
+                      _maxHeaderFontSize,
                     ),
                     fontWeight: FontWeight.bold,
                     fontFamily: 'Roboto',
@@ -238,8 +240,8 @@ class _InteractiveReasonsPageState extends State<InteractiveReasonsPage>
             Text(
               'Tap a reason to read more!',
               style: TextStyle(
-                fontSize: _getResponsiveValue(width, 0.03, _maxFontSize),
-                color: widget.palette[0],
+                fontSize: _getResponsiveValue(width, 0.03, _maxFontSize * 1.2),
+                color: widget.palette[5],
                 fontStyle: FontStyle.italic,
                 fontFamily: 'Roboto',
               ),
@@ -423,7 +425,6 @@ class _InteractiveReasonsPageState extends State<InteractiveReasonsPage>
     );
   }
 
-  // New Letter Card at the bottom
   Widget _buildLetterCard(double width) {
     final horizontalPadding = _getResponsiveValue(
       width,
@@ -513,9 +514,8 @@ class _InteractiveReasonsPageState extends State<InteractiveReasonsPage>
         : widget.palette[2]; // Pink or Green/Mint
     final Color likeColor;
 
-    // 💡 FIX: Swap heart color for contrast
     if (index % 2 == 0) {
-      // Pink card (palette[4] and palette[5] are both pink/red, so use green/mint)
+      // Pink card
       likeColor = widget.palette[2]; // Use Green/Mint for Pink Card
     } else {
       // Green/Mint card
@@ -600,7 +600,7 @@ class _InteractiveReasonsPageState extends State<InteractiveReasonsPage>
                                     ? Icons.favorite
                                     : Icons.favorite_border,
                                 color: _liked[index]
-                                    ? likeColor // Use the calculated contrasting color
+                                    ? likeColor
                                     : Colors.white70,
                                 size: _getResponsiveValue(
                                   width,
@@ -704,7 +704,6 @@ class _InteractiveReasonsPageState extends State<InteractiveReasonsPage>
     final buttonHorizontalPadding = _getResponsiveValue(width, 0.04, 30.0);
     final buttonVerticalPadding = _getResponsiveValue(width, 0.025, 12.0);
 
-    // Determine the contrasting color for the like button in the dialog (same logic as card)
     final Color likeColor;
     if (index % 2 == 0) {
       // Pink card in main grid
@@ -785,8 +784,7 @@ class _InteractiveReasonsPageState extends State<InteractiveReasonsPage>
                   style: const TextStyle(color: Colors.white),
                 ),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor:
-                      likeColor, // Use the contrasting color for the button
+                  backgroundColor: likeColor,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
